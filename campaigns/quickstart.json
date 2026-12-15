@@ -1,0 +1,27 @@
+{
+  "name": "quickstart",
+  "description": "A bounded, offline campaign suitable for contributors and pull requests.",
+  "tier": 1,
+  "targets": [
+    "zebra.p2p-frame",
+    "zebra.block-deserialize",
+    "zebra.v6-transaction-wire",
+    "zebra.address-codec",
+    "frost.encoding",
+    "pqzcash.bonsai-codec",
+    "pqzcash.zip248-v7-envelope",
+    "pqzcash.transparent-authorization",
+    "pqzcash.pczt-key-request"
+  ],
+  "limits": {
+    "wall_seconds_per_target": 120,
+    "memory_bytes": 2147483648,
+    "max_input_bytes": 4194304,
+    "network": "disabled"
+  },
+  "artifacts": {
+    "format": "scenario-v1",
+    "redaction": "required",
+    "upload": "never-by-default"
+  }
+}

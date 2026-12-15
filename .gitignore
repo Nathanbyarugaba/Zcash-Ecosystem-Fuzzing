@@ -1,0 +1,36 @@
+# Local build and fuzzing output
+/target/
+/build/
+/artifacts/
+/coverage/
+/corpus/*/evolving/
+/corpus/*/crashes/
+/corpus/*/timeouts/
+/corpus/*/minimized/
+*.profraw
+*.profdata
+*.dSYM/
+*.log
+
+# Local tool state
+.venv/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.idea/
+.vscode/
+.DS_Store
+
+# Secrets and local credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.seed
+
+# Generated lockfiles from optional language adapters
+**/Cargo.lock
+**/go.sum
+!toolchains/**/Cargo.lock

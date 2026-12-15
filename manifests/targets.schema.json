@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:zfuzz:targets:v1",
+  "title": "Zcash Ecosystem Fuzzing target registry",
+  "type": "object",
+  "required": ["schema_version", "targets"],
+  "properties": {
+    "schema_version": {"type": "integer", "const": 1},
+    "targets": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/target"},
+      "minItems": 1
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "target": {
+      "type": "object",
+      "required": [
+        "id", "title", "domain", "status", "tier", "language",
+        "upstream", "adapter", "input", "engine", "sanitizers",
+        "oracle", "corpus", "privacy", "owner"
+      ],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z0-9]+([.-][a-z0-9]+)*$"},
+        "title": {"type": "string", "minLength": 3},
+        "domain": {"enum": ["zebra", "zcashd", "ironwood", "wallet", "frost", "pqzcash"]},
+        "status": {"enum": ["upstream", "adapter", "planned", "blocked"]},
+        "maturity": {"enum": ["implemented", "prototype", "model", "specification", "planned"]},
+        "tier": {"enum": [0, 1, 2, 3, 4]},
+        "language": {"enum": ["rust", "cpp", "go", "multi"]},
+        "upstream": {
+          "type": "object",
+          "required": ["repository", "revision_policy"],
+          "properties": {
+            "repository": {"type": "string", "format": "uri-reference"},
+            "revision_policy": {"type": "string", "minLength": 3},
+            "path": {"type": "string"}
+          },
+          "additionalProperties": false
+        },
+        "adapter": {"type": "string", "minLength": 3},
+        "input": {"enum": ["bytes", "structured", "scenario", "differential"]},
+        "engine": {"enum": ["libfuzzer", "afl++", "go-fuzz", "go-native", "multi-engine", "scenario-runner"]},
+        "sanitizers": {
+          "type": "array",
+          "items": {"enum": ["asan", "ubsan", "msan", "tsan", "rust-sanitizer", "none"]},
+          "minItems": 1
+        },
+        "oracle": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+        "corpus": {
+          "type": "object",
+          "required": ["seed_source", "provenance_required"],
+          "properties": {
+            "seed_source": {"type": "string", "minLength": 3},
+            "provenance_required": {"type": "boolean"},
+            "max_input_bytes": {"type": "integer", "minimum": 1}
+          },
+          "additionalProperties": false
+        },
+        "specifications": {"type": "array", "items": {"type": "string"}},
+        "formal_model": {
+          "type": "object",
+          "required": ["repository", "revision_policy", "scope"],
+          "properties": {
+            "repository": {"type": "string"},
+            "revision_policy": {"type": "string"},
+            "scope": {"type": "string"},
+            "entrypoint": {"type": "string"},
+            "fixture_policy": {"type": "string"}
+          },
+          "additionalProperties": false
+        },
+        "privacy": {"enum": ["public-synthetic", "public-protocol", "restricted" ]},
+        "owner": {"type": "string", "minLength": 2},
+        "notes": {"type": "string"}
+      },
+      "additionalProperties": false
+    }
+  }
+}

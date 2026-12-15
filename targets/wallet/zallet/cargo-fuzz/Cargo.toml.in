@@ -1,0 +1,25 @@
+[package]
+name = "zfuzz-zallet"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+toml = "0.9"
+zallet-core = { path = "__ZALLET_ROOT__/zallet-core" }
+
+[[bin]]
+name = "zallet_config"
+path = "fuzz_targets/zallet_config.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "zallet_network"
+path = "fuzz_targets/zallet_network.rs"
+test = false
+doc = false

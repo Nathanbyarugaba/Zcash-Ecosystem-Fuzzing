@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:zfuzz:scenario:v1",
+  "title": "Zcash fuzzing replay scenario",
+  "type": "object",
+  "required": ["schema_version", "target_id", "seed", "upstream", "toolchain", "oracle", "inputs"],
+  "properties": {
+    "schema_version": {"type": "integer", "const": 1},
+    "target_id": {"type": "string", "minLength": 3},
+    "seed": {"type": "integer", "minimum": 0, "maximum": 18446744073709551615},
+    "created_at": {"type": "string", "format": "date-time"},
+    "upstream": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "repository", "revision"],
+        "properties": {
+          "name": {"type": "string"},
+          "repository": {"type": "string"},
+          "revision": {"type": "string"},
+          "dirty": {"type": "boolean"}
+        },
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "toolchain": {
+      "type": "object",
+      "required": ["runner", "engine"],
+      "properties": {
+        "runner": {"type": "string"},
+        "engine": {"type": "string"},
+        "engine_version": {"type": "string"},
+        "compiler": {"type": "string"},
+        "sanitizers": {"type": "array", "items": {"type": "string"}},
+        "flags": {"type": "array", "items": {"type": "string"}},
+        "container_digest": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
+    "oracle": {
+      "type": "object",
+      "required": ["kind", "expected"],
+      "properties": {
+        "kind": {"type": "string"},
+        "expected": {"type": "string"},
+        "normalization_version": {"type": "integer", "minimum": 1}
+      },
+      "additionalProperties": false
+    },
+    "protocol": {
+      "type": "object",
+      "properties": {
+        "network": {"type": "string"},
+        "network_upgrade": {"type": "string"},
+        "activation_height": {"type": "integer", "minimum": 0},
+        "consensus_branch_id": {"type": "string"},
+        "transaction_version": {"type": "integer", "minimum": 1},
+        "circuit_version": {"type": "string"},
+        "pool": {"type": "string"},
+        "specifications": {"type": "array", "items": {"type": "string"}},
+        "post_quantum": {
+          "type": "object",
+          "properties": {
+            "format": {"type": "string"},
+            "scheme": {"type": "string"},
+            "profile": {"type": "string"},
+            "signing_budget": {"type": "integer", "minimum": 0},
+            "lane": {"enum": ["transparent", "shielded-recovery", "proof-research"]}
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "formal_model": {
+      "type": "object",
+      "properties": {
+        "repository": {"type": "string"},
+        "revision": {"type": "string"},
+        "toolchain": {"type": "string"},
+        "lake_manifest_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "target": {"type": "string"},
+        "fixture_manifest_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "scope": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
+    "inputs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "sha256", "size_bytes"],
+        "properties": {
+          "name": {"type": "string"},
+          "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+          "size_bytes": {"type": "integer", "minimum": 0},
+          "role": {"type": "string"}
+        },
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "environment": {"type": "object"},
+    "derived_from": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "redaction": {"type": "string"}
+  },
+  "additionalProperties": false
+}

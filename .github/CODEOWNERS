@@ -1,0 +1,3 @@
+# Configure real GitHub users or teams before enabling required reviews.
+# Keep ownership explicit as target domains grow; placeholders are intentionally
+# not active rules until the public project has a maintainer roster.

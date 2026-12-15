@@ -1,0 +1,28 @@
+{
+  "name": "nightly",
+  "description": "Scheduled semantic and stateful campaigns; requires isolated workers.",
+  "tier": 3,
+  "targets": [
+    "zebra.block-consensus",
+    "zebra.note-commitment-tree",
+    "ironwood.transition-state",
+    "wallet.lightwalletd-protobuf",
+    "frost.state-machine",
+    "frost.rfc9591-vectors",
+    "frost.nonce-lifecycle",
+    "pqzcash.zip333-key-derivation",
+    "pqzcash.pczt-key-request",
+    "pqzcash.wallet-persistence"
+  ],
+  "limits": {
+    "wall_seconds_per_target": 3600,
+    "memory_bytes": 8589934592,
+    "max_input_bytes": 8388608,
+    "network": "disabled"
+  },
+  "artifacts": {
+    "format": "scenario-v1",
+    "redaction": "required",
+    "upload": "reviewed-only"
+  }
+}

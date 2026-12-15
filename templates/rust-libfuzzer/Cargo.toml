@@ -1,0 +1,14 @@
+[package]
+name = "zfuzz-rust-template"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+libfuzzer-sys = "0.4"
+
+[[bin]]
+name = "target_id_here"
+path = "fuzz_targets/target_id_here.rs"
+test = false
+doc = false

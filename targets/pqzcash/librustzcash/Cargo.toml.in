@@ -1,0 +1,59 @@
+[package]
+name = "zfuzz-librustzcash-pq"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+pczt = { path = "__LIBRUSTZCASH_ROOT__/pczt", default-features = false, features = ["std", "pq-key-request"] }
+rand_chacha = "0.10"
+rusqlite = { version = "0.37", features = ["bundled", "array", "uuid", "hooks", "time"] }
+secrecy = "0.8"
+zcash_client_backend = { path = "__LIBRUSTZCASH_ROOT__/zcash_client_backend", default-features = false }
+zcash_client_sqlite = { path = "__LIBRUSTZCASH_ROOT__/zcash_client_sqlite", default-features = false, features = ["test-dependencies"] }
+zcash_keys = { path = "__LIBRUSTZCASH_ROOT__/zcash_keys", default-features = false, features = ["std", "pq-transparent"] }
+zcash_primitives = { path = "__LIBRUSTZCASH_ROOT__/zcash_primitives", default-features = false, features = ["std"] }
+zcash_script = { version = "0.7", default-features = false }
+zcash_transparent = { path = "__LIBRUSTZCASH_ROOT__/zcash_transparent", features = ["pq-verification"] }
+zcash_protocol = { path = "__LIBRUSTZCASH_ROOT__/components/zcash_protocol", default-features = false, features = ["std"] }
+zip32 = "0.3"
+
+[[bin]]
+name = "bonsai_codecs"
+path = "fuzz_targets/bonsai_codecs.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "zip248_v7_envelope"
+path = "fuzz_targets/zip248_v7_envelope.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "transparent_authorization"
+path = "fuzz_targets/transparent_authorization.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "zip333_key_derivation"
+path = "fuzz_targets/zip333_key_derivation.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "pczt_key_request"
+path = "fuzz_targets/pczt_key_request.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "wallet_persistence"
+path = "fuzz_targets/wallet_persistence.rs"
+test = false
+doc = false

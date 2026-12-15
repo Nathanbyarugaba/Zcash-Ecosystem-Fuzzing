@@ -1,0 +1,8 @@
+module zfuzz-lightwalletd
+
+go 1.26.10
+toolchain go1.27.4
+
+require github.com/zcash/lightwalletd v0.0.0
+
+replace github.com/zcash/lightwalletd => __LIGHTWALLETD_ROOT__
